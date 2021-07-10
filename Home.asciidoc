@@ -1,0 +1,27 @@
+Welcome to the MR-Mafia wiki!
+
+# MR-Mafia: Parallel Subspace Clustering Algorithm Based on MapReduce For Large Multi-dimensional Datasets
+Here in above title Large Multi-dimensional means dataset which has many columns such as more than 100 columns. Processing such huge columns using existing technique will take much execution time, so author has introduce parallel clustering 
+MapReduce is a parallel programming model which can execute high multi dimensional faster, Existing technique may take more time to process such huge data but MapReduce will use multi thread concepts to distribute task and can get result in less execution time. In MapReduce programming model Map will read dataset and then split it into multiple parts and then send to Reducer, Reducer will perform given logic and send result back to mapper, Mapper will aggregate result.
+Due to MapReduce technique clustering will be done in parallel execution with multiple threads.
+Subspace clustering means finding similar objects from two or more cluster, in existing technique all similar objects will go to same cluster but there is a chance that two cluster may have some similar objects, so using subspace clustering we can find similar objects from available clusters.   
+Mafia is a subspace clustering technique but have no support for MapReduce to execute cluster in parallel process, so author added MapReduce technique to Mafia.
+# Dataset information
+To implement above concept I used some documents dataset and application will read all documents and put all similar document into same cluster and then if two cluster has any similar object then that object move to one cluster.
+For simplicity I took three documents which has three lines
+
+Document1: Shipment of gold damaged in a fire
+Document2: Delivery of silver pending
+Document3: Shipment of gold arrived in a truck
+
+From above documents we will find matrix base on number of words occurrence from each document and then that matrix will be computed to find similar objects and from cluster.
+Example to create matrix from above document
+First we will take all unique words from all documents and put it in columns and then fill rest of rows columns with their no of occurrence in document. We will remove all stop words such as ‘the, is, for, and etc’. Below are the unique words taken from all documents and then put their count in below those words and if word not present in document then put 0
+
+            Shipment     gold     damage     fire     delivery     silver     pending      arrived       truck
+ Doc1          1         1         1          1           0           0          0           0             0
+ Doc2          0         0         0          0           1           1          1           0             0
+ Doc3          1         1         0          0           0           0          0           1             1
+
+A matrix will form for clustering by following above concept and if we see close then we can find doc1 and doc2 is having some similar objects and can put in same cluster. Some words from doc1 and doc2 match and having value 1 in same columns 
+In code ‘doc folder’ contains only three document for testing and ‘reuters’ folder contains many documents  
